@@ -1,0 +1,94 @@
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Registration & Feedback</title>
+<style>
+body{
+
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:linear-gradient(to right,#74ebd5,#acb6e5);
+    display: flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+.container{
+    background-color:white;
+    padding:2rem;
+    border-radius:12px;
+    box-shadow:0 6px 15px rgba(0,0,0,0.2);
+    width:100%;
+    max-width:500px;
+}
+h2{
+    text-align:center;
+    margin-bottom: 1rem;
+    color: #333;
+}
+form{
+    display: flex;
+    flex-direction: column;
+}
+input, textarea{
+    margin-bottom: 1rem;
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 16px;
+}
+button{
+    background-color: #3498db;
+    color: white;
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+button:hover{
+    background-color: #2980b9;
+}
+#thankYou{
+    display: none;
+    text-align: center;
+    font-size: 1.2rem;
+    color: green;
+}
+</style>
+</head>
+<body>
+    <div class="container" id="formContainer">
+        <h2>Registration From</h2>
+        <form id="registrationForm">
+        <input type="text" placeholder="Full Name" required>
+        <input type="email" placeholder="Email Address" required>
+        <input type="text" placeholder="Phone Number" required>
+        <button type="submit">Register</button>
+        </form>
+        <h2 style="margin-top: 2rem;">Feedback Form</h2>
+        <form id="feedbackForm">
+            <input type="text" placeholder="Your Name" required>
+            <textarea placeholder="Your Feedback" rows="4" required></textarea>
+            <button type="submit">Submit Feedback</button>
+        </form>
+    </div>
+    <div id="thankYou">
+        <h2>Thank You!</h2>
+        <p>Your submission has been recieved</p>
+    </div>
+    <script>
+        const registrationForm=document.getElementById('registrationForm');
+        const feedbackForm=document.getElementById('feedbackForm');
+        const formContainer=document.getElementById('formContainer');
+        const thankYou=document.getElementById('thankYou');
+        function handleSubmit(e){
+            e.preventDefault();//Prevent actual form submission
+            formContainer.style.display='none';
+            thankYou.style.display='block';
+        }
+        registrationForm.addEventListener('submit', handleSubmit);
+        feedbackForm.addEventListener('submit', handleSubmit);
+    </script>
+</body>    
+</html>
